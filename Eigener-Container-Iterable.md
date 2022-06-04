@@ -40,9 +40,7 @@ class MyQueueIterator<T> implements Iterator<T> {
   T get current => ...
 
   @override
-  bool moveNext() {
-    ...
-  }
+  bool moveNext() ...
 }
 ```
 
