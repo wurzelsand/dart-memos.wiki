@@ -74,7 +74,7 @@ extension AppendNode<T> on Node<T> {
     if (nextNode == null) {
       nextNode = Node(value);
     } else {
-      nextNode!.addAfterEnd(value);
+      nextNode!.addAfterEnd(value); // #1
     }
   }
 }
@@ -86,10 +86,10 @@ class MyQueueIterator<T> implements Iterator<T> {
   MyQueueIterator(this.firstNode);
 
   @override
-  T get current => ptr!.value;
+  T get current => ptr!.value; // #2
 
   @override
-  bool moveNext() {
+  bool moveNext() { // #3
     if (ptr == null) {
       ptr = firstNode;
     } else {
@@ -122,3 +122,11 @@ void main() {
   }
 }
 ```
+
+### Anmerkungen
+
+1. Dieser rekursive Aufruf hat den Nachteil, dass er jedesmal beim ersten `Node` beginnt.
+
+2. Vor dem ersten Aufruf von `moveNext` ist `current` undefiniert. Das entspricht den Richtlinien: Es wird eine *Exception* ausgeworfen.
+
+3. `moveNext` soll den Zeiger zuerst auf das nächste Element setzen (beim ersten Mal ist es das erste Element). Danach gibt die Funktion zurück, ob dieses Element existiert.
