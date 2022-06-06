@@ -167,3 +167,69 @@ Welche Möglichkeiten gibt es, diese Zahlen einzulesen und auszugeben?
     }
     ```
 
+## 5: Datei als Stream einlesen
+
+Gegeben sei die Textdatei *quote.txt*:
+
+```
+A thing is not necessarily true
+because a man dies for it.
+Oscar Wilde
+```
+
+Ausgegeben werden soll:
+
+```
+31 characters: A thing is not necessarily true
+26 characters: because a man dies for it.
+11 characters: Oscar Wilde
+file is now closed
+```
+
+Schreibe zwei Funktionen: `readFileAwaitFor` und `readFileStreamApi`. Die eine soll mit der `await for`-Schleife und die andere mit der  Stream-API implementiert sein.
+
+### Ausführung
+
+```dart
+import 'dart:convert';
+import 'dart:io';
+
+Future<void> readFileAwaitFor() async {
+  var config = File('quote.txt');
+  Stream<List<int>> inputStream = config.openRead();
+
+  var lines = inputStream
+      .transform(utf8.decoder)
+      .transform(const LineSplitter());
+  try {
+    await for (final line in lines) {
+      print('${line.length} characters: $line');
+    }
+    print('file is now closed');
+  } catch (e) {
+    print(e);
+  }
+}
+
+Future<void> readFileStreamApi() async {
+  var config = File('quote.txt');
+  Stream<List<int>> inputStream = config.openRead();
+
+  inputStream
+      .transform(utf8.decoder)
+      .transform(const LineSplitter())
+      .listen((String line) {
+        print('${line.length} characters: $line');
+        }, onDone: () {
+        print('file is now closed');
+        }, onError: (e) {
+        print(e);
+      });
+}
+
+void main() async {
+  await readFileAwaitFor();
+  await readFileStreamApi();
+}
+```
+
