@@ -40,6 +40,8 @@ Ausgabe:
 
 ## 2: Isolates
 
+Ich möchte die Lösung der ultimativen Frage simulieren. Die Berechnung erfolgt über die Funktion `answerUltimateQuestion(SendPort p)`. Den `SendPort` erhält `answerUltimateQuestion` von der Funktion `calculate`, die die Aufgabe hat, einen `ReceivePort` zu erstellen, dessen `sendPort` in einem `Isolate` an `answerUltimateQuestion` zu übergeben und schließlich auf das Ergebnis des `ReceivePorts` zu warten.
+
 ### Ausführung
 
 ```dart
@@ -47,9 +49,9 @@ import 'dart:isolate';
 
 Future<String> calculate() async {
   final p = ReceivePort();
-  await Isolate.spawn(answerUltimateQuestion, p.sendPort);
+  await Isolate.spawn(answerUltimateQuestion, p.sendPort); // #1
   print('Isolate spawned');
-  final answer = await p.first as String;
+  final answer = await p.first as String; // #2
   return answer;
 }
 
@@ -75,3 +77,7 @@ The answer is 42
 ```
 
 ### Anmerkungen
+
+1. Dieses `await` wartet nur auf das Beenden der `spawn`-Methode, nicht auf das Ende von `answerUltimateQuestion`.
+
+2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat.
