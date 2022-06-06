@@ -142,10 +142,28 @@ Welche Möglichkeiten gibt es, diese Zahlen einzulesen und auszugeben?
 
 ### Ausführung
 
-1. 
+1. `forEach` 
     ```dart
     void main() {
       counter.forEach(print);
+    }
+    ```
+
+2. `await for`
+    ```dart
+    void main() async {
+      await for (final i in counter) {
+        print(i);
+      }
+    }
+    ```
+
+3. `listen`
+    ```dart
+    void main() {
+      counter.listen((i) {
+        print(i);
+      });
     }
     ```
 
