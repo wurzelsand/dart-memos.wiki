@@ -81,3 +81,52 @@ The answer is 42
 1. Dieses `await` wartet nur auf das Beenden der `spawn`-Methode, nicht auf das Ende von `answerUltimateQuestion`.
 
 2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat.
+
+## 3: `await` oder `then`
+
+Gegeben sind zwei Funktionen:
+
+```dart
+Future<int> twoTimes(int number) async {
+  await Future.delayed(Duration(milliseconds: 100));
+  return 2 * number;
+}
+
+Future<int> threeTimes(int number) async {
+  await Future.delayed(Duration(milliseconds: 100));
+  return 3 * number;
+}
+```
+
+Die eine Funktion verdoppelt also einen Wert nach 100 Millisekunden, die andere verdreifacht einen Wert. Ich möchte die Zahl `5` verdoppeln und das Ergebnis anschließend verdreifachen.
+
+### Ausführung 1
+
+```dart
+void main() async {
+  var result = await twoTimes(5);
+  result = await threeTimes(result);
+  print(result);
+}
+```
+
+### Ausführung 2
+
+```dart
+void main() {
+  twoTimes(5).then((value1) {
+    threeTimes(value1).then((value2) {
+      print(value2);
+    });
+  });
+}
+```
+
+Oder übersichtlicher:
+
+```dart
+void main() {
+  twoTimes(5).then(threeTimes).then(print);
+}
+```
+
