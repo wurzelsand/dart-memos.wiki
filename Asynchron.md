@@ -132,7 +132,7 @@ void main() {
 
 ## 4: Counter als Stream
 
-Gegeben sei sei ein Stream der im Sekundenabstand von 1 bis 3 zählt:
+Gegeben sei ein Stream der im Sekundenabstand von 1 bis 3 zählt:
 
 ```dart
 final counter = Stream<int>.periodic(Duration(seconds: 1), (x) => x + 1).take(3);
