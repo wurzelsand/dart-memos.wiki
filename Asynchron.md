@@ -233,3 +233,49 @@ void main() async {
 }
 ```
 
+## 6: Counter mit `yield`
+
+Schreibe einen Counter, der in Sekundenschritten von 1 aufwärts zählt. Der Counter soll von außerhalb nach 3,5 Sekunden gestoppt.
+
+### Ausführung
+
+```dart
+Stream<int> timedCounter(Duration interval, [int? maxCount]) async* {
+  int i = 1;
+  while (true) {
+    await Future.delayed(interval);
+    print('(about to yield $i)');
+    yield i++;
+    if (i == maxCount) break;
+  }
+}
+
+void main() {
+  var subscription = timedCounter(Duration(seconds: 1)).listen((event) {
+    print('$event received');
+  }, onDone: () {
+    print('finished');
+  });
+  Future.delayed(Duration(seconds: 3, milliseconds: 500), () {
+    print('cancel');
+    subscription.cancel();
+  });
+}
+```
+
+Ausgabe:
+
+```
+(about to yield 1)
+1 received
+(about to yield 2)
+2 received
+(about to yield 3)
+3 received
+cancel
+(about to yield 4)
+```
+
+### Anmerkungen
+
+Der Counter wird abgebrochen, ohne dass dieser noch `4` sendet. Der Counter wird also nicht sofort nach 3,5 Sekunden abrupt beendet sondern erst wenn das nächste `yield` ansteht. Dieses sendet aber keinen Wert mehr. Da es aber auch nicht das reguläre Ende der Funktion ist, wird nicht die `onDone`-Funktion (Ausgabe: `finished`) aufgerufen.
