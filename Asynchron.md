@@ -278,4 +278,4 @@ cancel
 
 ### Anmerkungen
 
-Der Counter wird abgebrochen, ohne dass dieser noch `4` sendet. Der Counter wird also nicht sofort nach 3,5 Sekunden abrupt beendet sondern erst wenn das nächste `yield` ansteht. Dieses sendet aber keinen Wert mehr. Da die Funktion nicht regulär beendet wurde, wird nicht die `onDone`-Funktion (Ausgabe: `finished`) aufgerufen.
+* Der Counter wird abgebrochen, ohne dass dieser noch `4` sendet. Der Counter wird also nicht sofort nach 3,5 Sekunden abrupt beendet sondern erst beim nächsten `yield`. `yield` sendet aber keinen Wert mehr. Außerdem wird, da die Funktion nicht regulär beendet wurde, nicht die `onDone`-Funktion (Ausgabe: `finished`) aufgerufen.
