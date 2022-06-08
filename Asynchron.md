@@ -279,3 +279,77 @@ cancel
 ### Anmerkungen
 
 * Der Counter wird abgebrochen, ohne dass dieser noch `4` sendet. Der Counter wird also nicht sofort nach 3,5 Sekunden abrupt beendet sondern erst beim nächsten `yield`. `yield` sendet aber keinen Wert mehr. Außerdem wird, da die Funktion nicht regulär beendet wurde, nicht die `onDone`-Funktion (Ausgabe: `finished`) aufgerufen.
+
+## 7: Counter mit eigenem `StreamController`
+
+Schreibe einen Counter ohne `async*`. Er soll sofort nach der *Subscription* mit `1` starten und Pausen berücksichtigen.
+
+### Ausführung
+
+```dart
+import 'dart:async';
+
+Stream<int> timedCounter(Duration interval, {int? maxCount}) {
+  late StreamController<int> controller;
+  Timer? timer;
+  int counter = 0;
+
+  void tick(_) { // void tick(Timer _)
+    counter++;
+    controller.add(counter); // Ask stream to send counter values as event.
+    if (counter == maxCount) {
+      timer?.cancel();
+      controller.close(); // Ask stream to shut down and tell listeners.
+    }
+  }
+
+  void startTimer() {
+    tick(null);
+    timer = Timer.periodic(interval, tick);
+  }
+
+  void stopTimer() {
+    timer?.cancel();
+    timer = null;
+  }
+
+  controller = StreamController<int>(
+      onListen: startTimer,
+      onPause: stopTimer,
+      onResume: startTimer,
+      onCancel: stopTimer);
+
+  return controller.stream;
+}
+
+void main() async {
+  print('start');
+  var subscription = timedCounter(Duration(seconds: 1), maxCount: 100)
+      .listen((event) => print(event));
+  await Future.delayed(Duration(seconds: 1), () => subscription.resume());
+  await Future.delayed(Duration(seconds: 3), () => print('pause...'));
+  subscription.pause();
+  await Future.delayed(Duration(seconds: 2), () => print('resume...'));
+  subscription.resume();
+  await Future.delayed(Duration(seconds: 4), () => print('cancel...'));
+  subscription.cancel();
+}
+```
+
+Ausgabe:
+
+```
+start
+1
+2
+3
+4
+5
+pause...
+resume...
+6
+7
+8
+9
+cancel...
+```
