@@ -235,7 +235,7 @@ void main() async {
 
 ## 6: Counter mit `yield`
 
-Schreibe einen Counter, der in Sekundenschritten von 1 aufwärts zählt. Der Counter soll von außerhalb nach 3,5 Sekunden gestoppt.
+Schreibe einen Counter, der in Sekundenschritten von 1 aufwärts zählt. Der Counter soll von außerhalb nach 3,5 Sekunden abgebrochen werden.
 
 ### Ausführung
 
