@@ -282,7 +282,7 @@ cancel
 
 ## 7: Counter mit eigenem `StreamController`
 
-Schreibe einen Counter ohne `async*`. Er soll sofort nach der *Subscription* mit `1` starten und Pausen berücksichtigen.
+Schreibe einen Stream-Counter ohne `async*`. Er soll sofort nach der *Subscription* mit `1` starten und Pausen berücksichtigen.
 
 ### Ausführung
 
@@ -353,3 +353,7 @@ resume...
 9
 cancel...
 ```
+
+### Anmerkungen
+
+* Einen Stream mit einem `StreamController` zu bilden, soll fehleranfällig sein. Besser geht es mit `async*` und `yield`: Pausen und Abbrüche werden automatisch richtig behandelt.
