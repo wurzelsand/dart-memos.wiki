@@ -304,7 +304,7 @@ Stream<int> timedCounter(Duration interval, {int? maxCount}) {
   }
 
   void startTimer() {
-    tick(null);
+    tick(null); // publish value immediately
     timer = Timer.periodic(interval, tick);
   }
 
@@ -326,7 +326,6 @@ void main() async {
   print('start');
   var subscription = timedCounter(Duration(seconds: 1), maxCount: 100)
       .listen((event) => print(event));
-  await Future.delayed(Duration(seconds: 1), () => subscription.resume());
   await Future.delayed(Duration(seconds: 3), () => print('pause...'));
   subscription.pause();
   await Future.delayed(Duration(seconds: 2), () => print('resume...'));
@@ -344,13 +343,12 @@ start
 2
 3
 4
-5
 pause...
 resume...
+5
 6
 7
 8
-9
 cancel...
 ```
 
