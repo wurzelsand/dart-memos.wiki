@@ -13,7 +13,7 @@ void main() {
 
 Ausgabe:
 
-```dart
+```
 p1 == p2: true, identical(p1, p2): false
 ```
 
