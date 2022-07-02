@@ -2,3 +2,4 @@
 * [Eigener Container Iterable](Eigener-Container-Iterable)
 * [Asynchron](Asynchron)
 * [== Operator](==-Operator)
+* [Mixin](Mixin)
