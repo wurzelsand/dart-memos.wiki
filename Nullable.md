@@ -1,0 +1,45 @@
+# Nullable
+
+## Convert Nullables
+
+Muss ich Nullables umwandeln, wenn eine Funktion keine Nullables als Parameter akzeptiert?
+
+### Ausführung
+
+Wenn das Nullable eine Instanzvariable ist schon. Eine lokale Variable braucht dies nicht.
+
+```dart
+int sqr(int x) => x * x;
+
+void main() {
+  int? value = 9;
+  if (value != null) {
+    print(sqr(value)); // #1 value is not nullable in this scope
+  }
+}
+
+class MaybeNull {
+  int? value = 9;
+
+  void printPow() {
+    if (value != null) {
+      print(sqr(value)); // #2 value is still nullable
+    }
+  }
+}
+```
+
+### Anmerkungen
+
+1. Nach der Überprüfung ist `value` nicht mehr *nullable*.
+
+2. Trotz der Überprüfung ist `value` nach wie vor *nullable*. Man könnte aber eine lokale Variable benutzen:
+
+```dart
+void printPow() {
+  if (value != null) {
+    int value_ = value!;
+    print(sqr(value_));
+  }
+}
+```
