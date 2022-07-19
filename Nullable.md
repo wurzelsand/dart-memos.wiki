@@ -14,7 +14,7 @@ int sqr(int x) => x * x;
 void main() {
   int? value = 9;
   if (value != null) {
-    print(sqr(value)); // #1 value is not nullable in this scope
+    print(sqr(value)); // #1 Okay: value is not nullable in this scope
   }
 }
 
