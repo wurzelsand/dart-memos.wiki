@@ -21,7 +21,7 @@ void main() {
 class MaybeNull {
   int? value = 9;
 
-  void printPow() {
+  void printSquare() {
     if (value != null) {
       print(sqr(value)); // #2 Error: value is still nullable
     }
@@ -36,7 +36,7 @@ class MaybeNull {
 2. Trotz der Überprüfung ist `value` nach wie vor *nullable*. Man könnte aber eine lokale Variable benutzen:
 
 ```dart
-void printPow() {
+void printSquare() {
   if (value != null) {
     int value_ = value!;
     print(sqr(value_));
