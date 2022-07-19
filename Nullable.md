@@ -23,7 +23,7 @@ class MaybeNull {
 
   void printPow() {
     if (value != null) {
-      print(sqr(value)); // #2 value is still nullable
+      print(sqr(value)); // #2 Error: value is still nullable
     }
   }
 }
