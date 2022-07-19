@@ -11,8 +11,7 @@ Wenn das Nullable eine Instanzvariable ist schon. Eine lokale Variable braucht d
 ```dart
 int sqr(int x) => x * x;
 
-void main() {
-  int? value = 9;
+void printSquare(int? value) {
   if (value != null) {
     print(sqr(value)); // #1 Okay: value is not nullable in this scope
   }
