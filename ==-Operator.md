@@ -44,3 +44,7 @@ void main() {
   print('p1 == p2: ${p1 == p2}, identical(p1, p2): ${identical(p1, p2)}');
 }
 ```
+
+### Anmerkungen
+
+* [Equatable](https://pub.dev/packages/equatable)
