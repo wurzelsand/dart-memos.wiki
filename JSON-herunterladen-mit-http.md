@@ -80,3 +80,37 @@ sequi sint nihil reprehenderit dolor beatae ea dolores neque
 fugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis
 qui aperiam non debitis possimus qui neque nisi nulla
 ```
+
+### Alternative
+
+```dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+void main() {
+  final startIndex = 0;
+  final postLimit = 2;
+  final httpClient = http.Client();
+  httpClient
+      .get(
+        Uri.https(
+          'jsonplaceholder.typicode.com',
+          '/posts',
+          <String, String>{'_start': '$startIndex', '_limit': '$postLimit'},
+        ),
+      )
+      .then(showContent);
+}
+
+void showContent(http.Response response) {
+  if (response.statusCode == 200) {
+    final responseBody = json.decode(response.body) as List;
+    for (Map<String, dynamic> json in responseBody) {
+      final id = json['id'] as int;
+      final title = json['title'] as String;
+      final body = json['body'] as String;
+      print('id: $id\ntitle: $title\nbody: $body\n');
+    }
+  }
+}
+```
