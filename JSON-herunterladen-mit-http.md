@@ -111,6 +111,8 @@ void showContent(http.Response response) {
       final body = json['body'] as String;
       print('id: $id\ntitle: $title\nbody: $body\n');
     }
+  } else {
+    throw Exception('error fetching posts');
   }
 }
 ```
