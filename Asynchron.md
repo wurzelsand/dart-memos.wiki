@@ -233,6 +233,34 @@ void main() async {
 }
 ```
 
+## 6: StreamController als PassThroughSubject
+
+Ich möchte über einen `StreamController` Daten an dessen `Stream` verschicken. Im Abstand einer halben Sekunde verschicke ich die Zahlen zwischen 0 und 4 über den `StreamController` (wie ein `PassThroughSubject` in Swifts Combine-Framework) und höre dessen `Stream` ab.
+
+### Ausführung
+
+```dart
+import 'dart:async';
+
+void main() {
+  final passThroughSubject = StreamController<int>();
+  passThroughSubject.stream.listen((event) => print(event));
+  Stream.periodic(Duration(milliseconds: 500), (i) => passThroughSubject.add(i))
+      .take(5)
+      .listen((_) {});
+}
+```
+
+Ausgabe:
+
+```
+0
+1
+2
+3
+4
+```
+
 ## 6: Counter mit `yield`
 
 Schreibe einen Counter, der in Sekundenschritten von 1 aufwärts zählt. Der Counter soll von außerhalb nach 3,5 Sekunden abgebrochen werden.
