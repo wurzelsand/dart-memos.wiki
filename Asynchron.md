@@ -235,7 +235,7 @@ void main() async {
 
 ## 6: StreamController als PassThroughSubject
 
-Ich möchte über einen `StreamController` Daten an dessen `Stream` verschicken. Im Abstand einer halben Sekunde verschicke ich die Zahlen zwischen 0 und 4 über den `StreamController` (wie ein `PassThroughSubject` in Swifts Combine-Framework) und höre dessen `Stream` ab.
+Ich möchte über einen `StreamController` Daten an dessen `Stream` verschicken. Im Abstand einer halben Sekunde verschicke ich die Zahlen zwischen 0 und 4 über einen `StreamController` (wie ein `PassThroughSubject` in Swifts Combine-Framework) und höre dessen `Stream` ab.
 
 ### Ausführung
 
@@ -261,7 +261,7 @@ Ausgabe:
 4
 ```
 
-## 6: Counter mit `yield`
+## 7: Counter mit `yield`
 
 Schreibe einen Counter, der in Sekundenschritten von 1 aufwärts zählt. Der Counter soll von außerhalb nach 3,5 Sekunden abgebrochen werden.
 
@@ -308,7 +308,7 @@ cancel
 
 * Der Counter wird abgebrochen, ohne dass dieser noch `4` sendet. Der Counter wird also nicht sofort nach 3,5 Sekunden abrupt beendet sondern erst beim nächsten `yield`. `yield` sendet aber keinen Wert mehr. Außerdem wird, da die Funktion nicht regulär beendet wurde, nicht die `onDone`-Funktion (Ausgabe: `finished`) aufgerufen.
 
-## 7: Counter mit eigenem `StreamController`
+## 8: Counter mit eigenem `StreamController`
 
 Schreibe einen Stream-Counter ohne `async*`. Er soll sofort nach der *Subscription* mit `1` starten und Pausen berücksichtigen.
 
