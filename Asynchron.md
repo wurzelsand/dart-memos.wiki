@@ -7,14 +7,14 @@ Schreibe zwei Schleifen, die beide «gleichzeitig» laufen sollen: Die eine zäh
 ### Ausführung
 
 ```dart
-Future<void> countUpwards() async {
+Future<void> countUpwards() async { // or just `void`
   for (var i = 1; i < 4; ++i) {
     await Future.delayed(Duration(milliseconds: 1));
     print(i);
   }
 }
 
-Future<void> countDownwards() async {
+Future<void> countDownwards() async { // or just `void`
   for (var i = -1; i > -4; --i) {
     await Future.delayed(Duration(milliseconds: 1));
     print(i);
