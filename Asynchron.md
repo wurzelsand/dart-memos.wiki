@@ -80,7 +80,7 @@ The answer is 42
 
 1. Dieses `await` wartet nur auf das Beenden der `spawn`-Methode, nicht auf das Ende von `answerUltimateQuestion`.
 
-2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat.
+2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat. `ReceivePort` ist ein non-broadcast Stream. Das bedeutet, dass Botschaften gesammelt werden bis ein Listener registriert ist. Dieser ist dann der einzige Listener, der Botschaften empfangen kann. Der Stream kann aber auch in ein Broadcast-Stream umgewandelt werden.
 
 ## 3: `await` oder `then`
 
