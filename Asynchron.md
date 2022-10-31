@@ -38,6 +38,12 @@ Ausgabe:
 -3
 ```
 
+### Anmerkungen
+
+* `async` ermöglicht `await`.
+  
+* `Future<void>` ermöglicht es dem Aufrufer mit `await` auf die Beendigung der Funktion zu warten. `void` ist hier aber auch möglich, da der Aufrufer in der Funktion `main` nicht auf die Beendigung der Funktion warten möchte.
+
 ## 2: Isolates
 
 Ich möchte die Lösung der ultimativen Frage simulieren. Die Berechnung erfolgt über die Funktion `answerUltimateQuestion(SendPort p)`. Den `SendPort` erhält `answerUltimateQuestion` von der Funktion `calculate`, die die Aufgabe hat, einen `ReceivePort` zu erstellen, dessen `sendPort` in einem `Isolate` an `answerUltimateQuestion` zu übergeben und schließlich auf das Ergebnis des `ReceivePorts` zu warten.
