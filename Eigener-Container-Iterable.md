@@ -89,11 +89,13 @@ class MyQueueIterator<T> implements Iterator<T> {
   T get current => ptr!.value; // #2
 
   @override
-  bool moveNext() { // #3
-    if (ptr == null) {
+  bool moveNext() {
+    // #3
+    final ptr_ = ptr;
+    if (ptr_ == null) {
       ptr = firstNode;
     } else {
-      ptr = ptr!.nextNode;
+      ptr = ptr_.nextNode;
     }
     return ptr != null;
   }
