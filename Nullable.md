@@ -47,8 +47,8 @@ class MaybeNull {
 
     ```dart
     void printSquare() {
-      if (value != null) {
-        int value_ = value!;
+      final value_ = value;
+      if (value_ != null) {
         print(sqr(value_));
       }
     }
