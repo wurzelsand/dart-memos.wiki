@@ -23,9 +23,9 @@ void main() {
     Color(name: 'red') => 'red like the fire',
     Color(name: 'green') => 'green like the forest',
     Color(name: 'blue') => 'blue like the ocean',
-    _ => throw Exception
+    Color(name: final colorName) => '$colorName like ???',
   };
-  print(description); // green like the forest
+  print(description); // 'green like the forest'
 }
 ```
 
