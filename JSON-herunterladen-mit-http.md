@@ -116,3 +116,22 @@ void showContent(http.Response response) {
   }
 }
 ```
+
+Mit den neuen Patterns ginge auch so etwas:
+
+```dart
+  if (response.statusCode == 200) {
+    if (json.decode(response.body)
+        case [
+          {
+            'id': final int id1,
+            'title': final String title1,
+            'body': final String body1
+          },
+          {
+            'id': final int id2,
+            'title': final String title2,
+            'body': final String body2
+          }
+        ]) { ... }
+```
