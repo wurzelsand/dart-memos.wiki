@@ -55,3 +55,26 @@ void main() {
   }
 }
 ```
+
+## Destructuring
+
+```dart
+List<Map<String, Object>> dogs = [
+  {'id': 0, 'name': 'Bello', 'age': 3},
+  {'id': 1, 'name': 'Schnuffi', 'age': 2},
+  {'age': 10, 'id': 8, 'name': 'Beethoven'}, // okay
+];
+
+switch (dogs[0]) {
+  case {'id': int id, 'name': String name, 'age': int age}:
+    print('$id, $name, $age');
+}
+
+for (final {
+      'id': id as int,
+      'name': name as String,
+      'age': age as int,
+    } in dogs) {
+  print('$name of age $age has the id $id.');
+}
+```
