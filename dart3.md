@@ -33,6 +33,8 @@ void main() {
 
 ## Case Pattern
 
+[dart.dev/language/patterns](https://dart.dev/language/patterns)
+
 ```dart
 void main() {
   final json = {
