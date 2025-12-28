@@ -82,7 +82,7 @@ Still in 'answerUltimateQuestion'
 The answer is 42
 ```
 
-In der Praxis benutzt man die 'compute'-Funktion aus 'package:flutter/foundation.dart':
+In der Flutter kann man die bequemere 'compute'-Funktion aus 'package:flutter/foundation.dart' benutzen:
 
 ```dart
 import 'package:flutter/foundation.dart';
@@ -105,7 +105,15 @@ static Future<int> calculateInt(Object? _) async {
 }
 ...
 
-final result = compute(calculateInt, null);
+  ElevatedButton(
+    onPressed: () async {
+      final int result  = await compute(calculateInt, null);
+      setState(() {
+        _value = result;
+      });
+    },
+    child: const Text('Calculate async (with Isolate)'),
+  ),
 ```
 
 ### Anmerkungen
