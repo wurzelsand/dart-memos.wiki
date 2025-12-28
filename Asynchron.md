@@ -88,7 +88,7 @@ The answer is 42
 
 2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat. `ReceivePort` ist ein non-broadcast Stream. Das bedeutet, dass Botschaften gesammelt werden bis ein Listener registriert ist. Dieser ist dann der einzige Listener, der Botschaften empfangen kann. Der Stream kann aber auch in ein Broadcast-Stream umgewandelt werden.
 
-In der Flutter kann man die bequemere 'compute'-Funktion aus 'package:flutter/foundation.dart' benutzen:
+In Flutter kann man die bequemere 'compute'-Funktion aus 'package:flutter/foundation.dart' benutzen:
 
 ```dart
 import 'package:flutter/foundation.dart';
@@ -111,15 +111,15 @@ static Future<int> calculateInt(Object? _) async {
 }
 ...
 
-  ElevatedButton(
-    onPressed: () async {
-      final int result  = await compute(calculateInt, null);
-      setState(() {
-        _value = result;
-      });
-    },
-    child: const Text('Calculate async (with Isolate)'),
-  ),
+ElevatedButton(
+  onPressed: () async {
+    final int result  = await compute(calculateInt, null);
+    setState(() {
+      _value = result;
+    });
+  },
+  child: const Text('Calculate async (with Isolate)'),
+),
 ```
 
 ## 3: `await` oder `then`
