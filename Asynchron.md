@@ -92,7 +92,8 @@ In Flutter kann man die bequemere 'compute'-Funktion aus 'package:flutter/founda
 
 ```dart
 import 'package:flutter/foundation.dart';
-...
+
+int _value = 0;
 
 /// Führt eine rechenintensive Operation aus, um die CPU zu blockieren.
 ///
@@ -109,7 +110,6 @@ static Future<int> calculateInt(Object? _) async {
   // Gibt einen zufälligen Wert zurück, um zu zeigen, dass etwas passiert ist.
   return DateTime.now().millisecond;
 }
-...
 
 ElevatedButton(
   onPressed: () async {
