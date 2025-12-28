@@ -82,6 +82,32 @@ Still in 'answerUltimateQuestion'
 The answer is 42
 ```
 
+In der Praxis benutzt man die 'compute'-Funktion aus 'package:flutter/foundation.dart':
+
+```dart
+import 'package:flutter/foundation.dart';
+...
+
+/// Führt eine rechenintensive Operation aus, um die CPU zu blockieren.
+///
+/// Diese Methode MUSS eine Top-Level-Funktion oder eine statische Methode sein,
+/// damit sie von `compute` in einem separaten Isolate ausgeführt werden kann.
+static Future<int> calculateInt(Object? _) async {
+  const calculationDuration = Duration(seconds: 2);
+
+  final stopwatch = Stopwatch()..start();
+  while (stopwatch.elapsed < calculationDuration) {
+    // Diese "Busy-Wait"-Schleife blockiert den Thread aktiv.
+  }
+
+  // Gibt einen zufälligen Wert zurück, um zu zeigen, dass etwas passiert ist.
+  return DateTime.now().millisecond;
+}
+...
+
+final result = compute(calculateInt, null);
+```
+
 ### Anmerkungen
 
 1. Dieses `await` wartet nur auf das Beenden der `spawn`-Methode, nicht auf das Ende von `answerUltimateQuestion`.
