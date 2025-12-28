@@ -82,6 +82,12 @@ Still in 'answerUltimateQuestion'
 The answer is 42
 ```
 
+### Anmerkungen
+
+1. Dieses `await` wartet nur auf das Beenden der `spawn`-Methode, nicht auf das Ende von `answerUltimateQuestion`.
+
+2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat. `ReceivePort` ist ein non-broadcast Stream. Das bedeutet, dass Botschaften gesammelt werden bis ein Listener registriert ist. Dieser ist dann der einzige Listener, der Botschaften empfangen kann. Der Stream kann aber auch in ein Broadcast-Stream umgewandelt werden.
+
 In der Flutter kann man die bequemere 'compute'-Funktion aus 'package:flutter/foundation.dart' benutzen:
 
 ```dart
@@ -115,12 +121,6 @@ static Future<int> calculateInt(Object? _) async {
     child: const Text('Calculate async (with Isolate)'),
   ),
 ```
-
-### Anmerkungen
-
-1. Dieses `await` wartet nur auf das Beenden der `spawn`-Methode, nicht auf das Ende von `answerUltimateQuestion`.
-
-2. Hier wird nicht auf das Beenden einer Funktion gewartet, sondern darauf, dass `p.first` einen Wert hat. `ReceivePort` ist ein non-broadcast Stream. Das bedeutet, dass Botschaften gesammelt werden bis ein Listener registriert ist. Dieser ist dann der einzige Listener, der Botschaften empfangen kann. Der Stream kann aber auch in ein Broadcast-Stream umgewandelt werden.
 
 ## 3: `await` oder `then`
 
