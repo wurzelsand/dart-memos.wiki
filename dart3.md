@@ -58,6 +58,35 @@ void main() {
 }
 ```
 
+## Case Pattern with Classes
+
+```dart
+class SomeClass {
+  final String? value;
+
+  SomeClass({this.value});
+}
+
+final obj = SomeClass("Hello");
+
+switch (obj) {
+  case SomeClass(:final value?):
+    print('✅ value = "$value"');
+    break;
+  // Pattern matching without extracting the value:
+  case SomeClass(value: == null):
+    print('❌');
+    break;
+}
+
+// Alternative using 'if':
+if (obj case SomeClass(:final value?)) {
+  print('✅ value = "$value"');
+} else if (obj case SomeClass(value: == null)) {
+  print('❌');
+}
+```
+
 ## Destructuring
 
 ```dart
