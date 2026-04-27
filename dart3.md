@@ -89,6 +89,17 @@ void main() {
 }
 ```
 
+* Note:
+    ```dart
+    (:final value?)
+    ```
+
+    is the shorthand for:
+
+    ```dart
+    (value: final value?)
+    ```
+
 ## Destructuring
 
 ```dart
