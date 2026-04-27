@@ -62,28 +62,30 @@ void main() {
 
 ```dart
 class SomeClass {
+  SomeClass(this.value);
+
   final String? value;
-
-  SomeClass({this.value});
 }
 
-final obj = SomeClass("Hello");
+void main() {
+  final obj = SomeClass("Hello");
 
-switch (obj) {
-  case SomeClass(:final value?):
+  switch (obj) {
+    case SomeClass(:final value?):
+      print('✅ value = "$value"');
+      break;
+    // Pattern matching without extracting the value:
+    case SomeClass(value: == null):
+      print('❌');
+      break;
+  }
+
+  // Alternative using 'if':
+  if (obj case SomeClass(:final value?)) {
     print('✅ value = "$value"');
-    break;
-  // Pattern matching without extracting the value:
-  case SomeClass(value: == null):
+  } else if (obj case SomeClass(value: == null)) {
     print('❌');
-    break;
-}
-
-// Alternative using 'if':
-if (obj case SomeClass(:final value?)) {
-  print('✅ value = "$value"');
-} else if (obj case SomeClass(value: == null)) {
-  print('❌');
+  }
 }
 ```
 
