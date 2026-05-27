@@ -283,7 +283,7 @@ Ich möchte über einen `StreamController` Daten an dessen `Stream` verschicken.
 import 'dart:async';
 
 void main() {
-  final passThroughSubject = StreamController<int>();
+  final passThroughSubject = StreamController<int>.broadcast();
   passThroughSubject.stream.listen((event) => print(event));
   Stream.periodic(Duration(milliseconds: 500), (i) => passThroughSubject.add(i))
       .take(5)
