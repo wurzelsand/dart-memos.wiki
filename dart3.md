@@ -73,11 +73,9 @@ void main() {
   switch (obj) {
     case SomeClass(:final value?):
       print('✅ value = "$value"');
-      break;
     // Pattern matching without extracting the value:
     case SomeClass(value: == null):
       print('❌');
-      break;
   }
 
   // Alternative using 'if':
